@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Blossom · Robot Setup</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="brand"><span class="mark">✳</span><div>Blossom <small>ROBOT SETUP</small></div></div><span class="tag">Interaction Lab</span></header>
+<section id="login" class="login">
+  <h1>A little setup.<br>A lot of personality.</h1><p>Connect to your lab server to configure each Blossom.</p>
+  <label>Dashboard access token<input id="token" type="password" autocomplete="current-password" placeholder="Enter your admin token"></label>
+  <button id="signin">Open dashboard →</button><p id="login-error" role="alert"></p>
+</section>
+<div id="dashboard" hidden>
+  <aside>
+    <div class="aside-title">YOUR ROBOTS <button id="refresh" class="icon" title="Refresh robots">↻</button></div>
+    <div id="robots"></div><p class="aside-note">One server. Each Blossom gets its own settings and connection.</p>
+    <button id="logout" class="secondary">Lock dashboard</button>
+  </aside>
+  <main>
+    <div class="heading"><div><p class="eyebrow">MAKE IT FEEL LIKE BLOSSOM</p><h1 id="robot-name">Choose a robot</h1><p id="robot-meta">Start a client on a robot to see it here.</p></div><span id="status" class="badge">Waiting</span></div>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <div id="controls" hidden>
+      <div class="tabs" role="tablist" aria-label="Robot setup sections">
+        <button id="tab-settings" class="tab active" role="tab" aria-selected="true" aria-controls="settings-panel">Robot preferences</button>
+        <button id="tab-wifi" class="tab" role="tab" aria-selected="false" aria-controls="wifi-panel">Wi-Fi networks</button>
+        <button id="tab-dialogue" class="tab" role="tab" aria-selected="false" aria-controls="dialogue-panel">Conversation test</button>
+      </div>
+      <section id="settings-panel" class="panel" role="tabpanel" aria-labelledby="tab-settings">
+        <div class="section-heading"><div><h2>Voice & personality</h2><p>Try a voice and volume before saving.</p></div></div>
+        <label class="slider-label" for="volume">Volume <output id="volume-value">75%</output></label>
+        <input type="range" min="0" max="100" value="75" id="volume">
+        <label for="voice">Voice type</label>
+        <select id="voice"><option value="default">Default</option><option value="feminine">Feminine</option><option value="masculine">Masculine</option><option value="af_heart">Female · American</option><option value="bf_isabella">Female · British</option><option value="am_puck">Male · American</option><option value="bm_george">Male · British</option></select>
+        <div class="preview-box">
+          <label for="preview-text">Phrase to try</label>
+          <textarea id="preview-text" rows="3" maxlength="1000">Hello! I am Blossom. How are you doing today?</textarea>
+          <label for="preview-voice">Custom Kokoro voice ID <span class="muted">optional</span></label>
+          <input id="preview-voice" list="kokoro-voices" placeholder="Leave blank to use the voice selected above" autocomplete="off">
+          <datalist id="kokoro-voices"><option value="af_heart"><option value="af_bella"><option value="am_puck"><option value="af_nicole"><option value="am_adam"></datalist>
+          <button id="audio" class="secondary">◖ Speak preview</button>
+          <p class="hint">Uses the current volume, selected voice (or custom ID), and phrase without saving preferences. Sound plays on the selected robot.</p>
+        </div>
+        <label class="slider-label" for="expressiveness">Expressiveness <output id="expressiveness-value">50%</output></label>
+        <input type="range" min="0" max="100" value="50" id="expressiveness"><div class="scale"><span>Subtle</span><span>Moderate</span><span>Expressive</span></div>
+        <hr>
+        <div class="section-heading"><div><h2>Ear light color</h2><p>Pick a color and apply it immediately.</p></div><button id="set-ears" class="secondary">Set ear color</button></div>
+        <div id="swatches" class="swatches"></div>
+        <label class="color-row" for="color"><input type="color" id="color" value="#800080"><span id="color-value">RGB(128, 0, 128)</span></label>
+        <p class="hint">Set ear color saves only the color. Other unsaved preferences stay in the form.</p>
+        <hr>
+        <div class="toggle-row"><div><label for="touch">Touch sensing</label><p id="touch-note">Listen for touch and release events.</p></div><input id="touch" type="checkbox" role="switch"></div>
+        <p class="hint">Touch calibration comes from your robot configuration.</p>
+        <div class="toggle-row"><div><label for="idle">Idle movement</label><p>Gentle base rotation, centered on the configured home.</p></div><input id="idle" type="checkbox" role="switch"></div>
+        <div class="footer"><button id="defaults" class="text-button">Reset form to defaults</button><button id="home" class="secondary">Stop idle & go home</button><button id="save">Save to this robot</button></div>
+      </section>
+      <section id="wifi-panel" class="panel" hidden role="tabpanel" aria-labelledby="tab-wifi">
+        <div class="section-heading"><div><h2>Ready for a new place</h2><p>Preload a Wi-Fi network before Blossom leaves the lab.</p></div><button id="scan" class="secondary">Scan nearby</button></div>
+        <p class="callout">Saving keeps the current connection. Switching networks may disconnect this robot and change its IP address.</p>
+        <div id="nearby"></div>
+        <form id="wifi-form">
+          <label for="ssid">Network name (SSID)</label><input id="ssid" required maxlength="32" autocomplete="off" placeholder="e.g. My Home Wi-Fi">
+          <label for="nickname">Profile nickname <span class="muted">optional</span></label><input id="nickname" maxlength="80" placeholder="e.g. Participant 01">
+          <label for="wifi-security">Network security</label>
+          <select id="wifi-security"><option value="wpa-psk">WPA/WPA2/WPA3 Personal</option><option value="sae">WPA3 Personal only</option><option value="open">Open network — no password</option></select>
+          <label for="password">Wi-Fi password</label>
+          <div class="password-field">
+            <input id="password" type="password" autocomplete="new-password" placeholder="Enter the password exactly as provided">
+            <button id="toggle-password" class="password-toggle" type="button" aria-label="Show Wi-Fi password" aria-pressed="false" title="Show Wi-Fi password">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="eye-slash" d="M3 3 21 21" hidden/></svg>
+            </button>
+          </div>
+          <p class="hint">No app-imposed password length or character restrictions. NetworkManager checks credentials against the selected security mode. Enterprise/802.1X networks need separate configuration.</p>
+          <label class="check"><input id="hidden-network" type="checkbox"> This is a hidden network</label><button type="submit">Save network on robot</button>
+        </form>
+        <hr>
+        <div class="section-heading"><h2>Saved networks</h2><button id="networks" class="secondary">Refresh networks</button></div>
+        <div id="saved">Refresh to view profiles on this robot.</div>
+        <div id="switch-confirm" class="callout" hidden><p id="switch-text"></p><button id="confirm-switch">Switch network now</button><button id="cancel-switch" class="secondary">Cancel</button></div>
+      </section>
+      <section id="dialogue-panel" class="panel" hidden role="tabpanel" aria-labelledby="tab-dialogue">
+        <div class="section-heading"><div><h2>Conversation test</h2><p>Your original Whisper.cpp → Ollama → Kokoro pipeline.</p></div><span id="dialogue-status" class="badge">Disconnected</span></div>
+        <label for="topic">Interaction topic</label><select id="topic"><option value="hello">hello</option></select>
+        <div class="speech-actions"><button id="dialogue-start">Start interaction / intro</button><button id="record-toggle" class="record-toggle" aria-pressed="false">Start recording</button><button id="dialogue-reset" class="secondary">Reset conversation</button></div>
+        <p class="hint">Recording uses the selected robot’s microphone. Stop sends its response to Whisper; Ollama replies and Kokoro streams speech back to that robot.</p>
+        <p id="dialogue-error" role="alert"></p><div class="conversation-heading"><h3>Conversation history</h3><p class="hint">This session’s complete conversation with the selected robot.</p></div><div id="conversation-history" class="conversation-history" role="log" aria-label="Conversation history" tabindex="0"><p>No conversation yet.</p></div>
+      </section>
+    </div>
+    <p class="bottom-note">Changes apply only to the selected robot. Motors may move during guarded client startup.</p>
+  </main>
+</div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Lab server: original speech and WebSocket stack
+Flask>=3.0,<4
+flask-sock>=0.7,<1
+numpy>=1.24
+soundfile>=0.12
+kokoro>=0.9
+ollama>=0.4
+# Robot client dependencies (also listed separately in requirements-client.txt)
+websocket-client>=1.8,<2
+sounddevice>=0.5

@@ -1,0 +1,16 @@
+[Unit]
+Description=Blossom robot website client
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/bin/bash %h/repos/blossom-setup/scripts/launcher.sh
+Restart=on-failure
+RestartSec=15
+KillSignal=SIGINT
+TimeoutStopSec=60
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blossom Setup Study</title>
+<link rel="stylesheet" href="/static/study.css">
+</head>
+<body>
+
+<header>
+  <div class="brand"><span>✳</span><b id="brand-name">Your robot</b></div>
+  <div id="status" class="status"><span class="dot"></span><span id="status-text">Connected</span></div>
+</header>
+<section class="card connection" id="connection" aria-label="Researcher setup">
+  <h2>Researcher setup</h2>
+  <p>Use one tab or device per robot. Match the selected robot ID to its physical label.</p>
+  <div class="setup-fields">
+    <label>Admin access token<input id="admin-token" type="password" autocomplete="off"></label>
+    <button id="connect-robot">Connect</button>
+    <label>Robot<select id="robot-select" disabled><option value="">Choose a robot…</option></select></label>
+    <button class="secondary" id="identify-robot" disabled>Blink selected robot’s ears</button>
+  </div>
+  <button class="secondary" id="release-session" hidden>End previous session on selected robot</button>
+  <p id="selected-robot" class="selection-detail">No robot selected.</p>
+  <div class="setup-fields">
+    <label>Participant ID<input id="pid" placeholder="P01" maxlength="64" autocomplete="off"></label>
+    <label>Session ID<input id="sid" placeholder="S01" maxlength="64" autocomplete="off"></label>
+    <label>Study condition<select id="preview-condition"><option value="">Choose a condition…</option><option value="previews">Previews available</option><option value="no-previews">No previews</option></select></label>
+    <button id="session-start" disabled>Start participant session</button>
+  </div>
+  <p id="connection-message" role="status" aria-live="polite">Enter the admin token, select the exact robot, then enter IDs and a study condition. The robot can be powered on by the participant after the session starts.</p>
+  <div class="row"><button class="secondary" id="disconnect-ui">Sign out</button><a href="/dashboard" target="_blank" rel="noopener">Advanced controls &amp; Wi-Fi</a></div>
+  <span id="session-info" hidden></span>
+</section>
+<div id="participant-message" class="participant-message" role="status" aria-live="polite" hidden></div>
+<div id="preview-status" class="preview-status" role="status" aria-live="polite" hidden></div>
+<div id="banner" class="banner" hidden></div>
+
+<div class="layout">
+  <main>
+    <nav class="stepper" id="stepper" aria-label="Setup steps"></nav>
+    <section class="card" id="screen"></section>
+  </main>
+
+  <aside class="robot-card card" style="padding:18px">
+    <div class="spread"><h2 id="robot-title">Blossom</h2><span class="rec" style="background:#eef0ec;color:var(--muted)" id="hardware-label">Not connected</span></div>
+    <div class="robot-stage" style="margin-top:10px">
+      <div class="bubble" id="bubble">…</div>
+      <svg xmlns="http://www.w3.org/2000/svg" id="robot" viewBox="0 0 200 180" role="img" aria-label="Light-gray Blossom head with glowing ears">
+  <defs>
+    <linearGradient id="head-yarn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3e3e3"/><stop offset=".55" stop-color="#d1d1d1"/><stop offset="1" stop-color="#bcbcbc"/>
+    </linearGradient>
+    <radialGradient id="bead-shine" cx=".32" cy=".25" r=".8">
+      <stop offset="0" stop-color="#515957"/><stop offset=".28" stop-color="#242c2a"/><stop offset="1" stop-color="#101614"/>
+    </radialGradient>
+    <pattern id="knit-loops" width="12" height="10" patternUnits="userSpaceOnUse">
+      <path d="M1 2 Q3 9 6 4 Q9 9 11 2" fill="none" stroke="#8d8d8d" stroke-width="1.1" opacity=".2" stroke-linecap="round"/>
+      <path d="M1 1 Q3 7 6 3 Q9 7 11 1" fill="none" stroke="#fff" stroke-width=".7" opacity=".35" stroke-linecap="round"/>
+    </pattern>
+    <path id="head-shape" d="M66 58 Q76 44 88 50 Q99 39 112 49 Q128 43 137 62 L158 110 Q174 145 150 157 Q124 170 99 168 Q72 169 47 155 Q26 142 43 108 Z"/>
+  </defs>
+  <path transform="translate(70 65) scale(1.08 1.1) translate(-70 -65)" d="M67 70 C46 65 19 51 13 32 C6 11 23 3 40 18 C54 31 64 46 75 60 Z" fill="#c5c5c5" stroke="#ababab" stroke-width="1.8"/>
+  <path transform="translate(70 65) scale(1.08 1.1) translate(-70 -65)" class="ear" id="earL" d="M64 64 C45 59 24 47 19 31 C15 18 23 12 35 23 C48 34 58 49 67 59 Z" fill="#ffffff"/>
+  <path transform="translate(130 65) scale(1.08 1.1) translate(-130 -65)" d="M133 70 C154 65 181 51 187 32 C194 11 177 3 160 18 C146 31 136 46 125 60 Z" fill="#c5c5c5" stroke="#ababab" stroke-width="1.8"/>
+  <path transform="translate(130 65) scale(1.08 1.1) translate(-130 -65)" class="ear" id="earR" d="M136 64 C155 59 176 47 181 31 C185 18 177 12 165 23 C152 34 142 49 133 59 Z" fill="#ffffff"/>
+  <use href="#head-shape" fill="url(#head-yarn)" stroke="#a9a9a9" stroke-width="1.5"/>
+  <use href="#head-shape" fill="url(#knit-loops)"/>
+  <path d="M112 52 Q107 86 110 117 Q112 145 103 165" fill="none" stroke="#a6a6a6" stroke-width="1.2" opacity=".4"/>
+  <ellipse cx="69" cy="119" rx="6.2" ry="7" transform="rotate(12 69 119)" fill="url(#bead-shine)"/>
+  <ellipse cx="137" cy="120" rx="6.2" ry="7" transform="rotate(-12 137 120)" fill="url(#bead-shine)"/>
+  <path d="M94 138 Q102 132 110 138 Q110 147 102 149 Q94 146 94 138 Z" fill="url(#bead-shine)"/>
+  <path d="M96 138 Q101 136 106 138" fill="none" stroke="#87908c" stroke-width="1.1" stroke-linecap="round" opacity=".75"/>
+  <circle cx="67.2" cy="116.5" r="1.6" fill="#fff" opacity=".7"/>
+  <circle cx="135.5" cy="117.5" r="1.6" fill="#fff" opacity=".7"/>
+</svg>
+    </div>
+    <div class="robot-meta" id="robot-meta"></div>
+  </aside>
+</div>
+
+<button class="help-fab" id="help-open">? Need help</button>
+<aside class="drawer" id="help" hidden aria-label="Help">
+  <div class="spread"><h2>How can we help?</h2><button class="secondary" id="help-close">Close</button></div>
+  <div class="rung">1 · Common questions</div>
+  <div id="faq"></div>
+  <div class="rung">2 · Something isn’t working</div>
+  <div id="trouble"></div>
+  <div class="rung">3 · Still stuck?</div>
+  <p>That’s okay. Someone from the study team will come over.</p>
+  <button id="ask-researcher">Ask a researcher</button>
+  <p id="asked" class="check" hidden>✓ Your request is visible in this browser’s researcher console. Please also let the researcher know.</p>
+</aside>
+
+<div class="toast" id="toast" hidden></div>
+
+<button class="console-fab" id="console-open" title="Researcher console (Ctrl+Shift+R)">Researcher</button>
+<aside class="console" id="console" hidden aria-label="Researcher console">
+  <div class="spread"><strong style="font-size:16px">Researcher console</strong><button class="secondary" id="console-close">Hide</button></div>
+  <div id="alerts"></div>
+
+  <h2>Active study session</h2>
+  <p id="active-session">No participant session is running.</p>
+  <button class="secondary" id="end-session" disabled>End session &amp; return to setup</button>
+  <p>Export both CSV files before clearing logs. Each tab controls one robot.</p>
+  <h2>Tasks</h2>
+  <div class="grid" id="tasks"></div>
+
+  <h2>Mark an event</h2>
+  <label for="note">Note (optional)</label><input id="note" placeholder="e.g. pointed at volume slider">
+  <div class="row" style="margin-top:6px"><button id="mark-assist">I assisted</button><button class="secondary" id="mark-note">Log note</button></div>
+
+  <h2>Staged problems (T5)</h2>
+  <div class="row"><button class="secondary" id="fault-mute">Mute volume</button><button class="secondary" id="fault-offline">Stage connection warning</button><button class="secondary" id="fault-clear">Clear staged warning</button></div>
+  <label class="row" style="margin-top:8px;color:#e6ece9"><input type="checkbox" id="alerts-on" checked style="width:auto"> Show on-screen problem alerts to participant</label>
+
+  <div id="prototype-modes"><h2>Robot’s replies</h2>
+  <label class="opt"><input type="radio" name="mode" value="scripted" checked>Scripted (pre-written replies)</label>
+  <label class="opt"><input type="radio" name="mode" value="llm">Local AI model (Ollama)</label>
+  <div id="llm-box" class="subbox" hidden>
+    <label for="llm-url">Ollama address</label><input id="llm-url" value="http://localhost:11434">
+    <label for="llm-model">Model</label><select id="llm-model"><option>—</option></select>
+    <div class="row" style="margin-top:6px"><button class="secondary" id="llm-test">Check connection</button></div>
+    <p id="llm-status" style="margin:6px 0"></p>
+    <label class="opt"><input type="checkbox" id="llm-guard" checked>Fixed, true answers for questions about memory, data &amp; abilities</label>
+  </div>
+  <label class="opt"><input type="radio" name="mode" value="wizard">Researcher types replies (Wizard-of-Oz)</label>
+  <div id="wizard-box" class="subbox" hidden>
+    <label for="wizard-text">Next reply</label><textarea id="wizard-text" rows="2"></textarea>
+    <button id="wizard-send" style="margin-top:6px">Send as Blossom</button>
+  </div>
+
+  </div><h2>Live conversation</h2><p>Uses the server’s Whisper → Ollama → Kokoro pipeline and the robot’s microphone and speaker. Scripted and Wizard-of-Oz reply modes remain available in the standalone prototype.</p><button class="secondary" id="home-robot">Stop idle movement &amp; return home</button><p id="touch-event"></p><h2>Saved session backups</h2><label for="saved-session">Sessions saved in this browser</label><select id="saved-session"></select><div class="row"><button class="secondary" id="recover-events">Export saved events</button><button class="secondary" id="recover-settings">Export saved settings</button></div><h2>Log <span id="count" style="color:#a9b6b1;font-weight:400"></span></h2>
+  <div class="feed" id="feed"></div>
+  <div class="row" style="margin-top:8px">
+    <button id="export-events">Export events CSV</button>
+    <button id="export-config">Export settings CSV</button>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="secondary" id="reset-all">End session &amp; clear exported logs</button></div>
+</aside>
+
+<script src="/static/study.js"></script>
+<script src="/static/robot-study.js"></script>
+</body>
+</html>

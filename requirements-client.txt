@@ -1,0 +1,21 @@
+numpy>=1.24
+sounddevice>=0.5
+websocket-client>=1.8,<2
+# Also install your existing blossom-robot-control[hardware] repository.
+
+# Raspberry Pi platform dependencies required by Blinka
+numpy
+pyaudio
+paho-mqtt
+requests
+boto3
+dynamixel_sdk
+adafruit-blinka
+adafruit-circuitpython-neopixel
+adafruit-circuitpython-mpr121
+adafruit_mpr121
+dotenv
+board
+RPi.GPIO
+rpi_ws281x
+pygame
